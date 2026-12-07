@@ -2503,11 +2503,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
                     </div>
                     <div id="methodologyDetails" style="display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(155, 124, 184, 0.15);">
                         <div style="color: var(--text-secondary); font-size: 10px; margin-bottom: 6px;">
-                            <strong style="color: #4A8FA8;">🧠 Multi-Variate LSTM</strong> — Deterministic browser simulation using electricity, vehicles, solar and recycling assumptions. No trained network weights or held-out validation dataset are bundled. Historical values are reconstructed; scenario bands are illustrative.</div>
+                            <strong style="color: #4A8FA8;">🧠 Multi-Variate LSTM</strong> — Deterministic browser simulation using electricity, vehicles and solar assumptions. No trained network weights or held-out validation dataset are bundled. Historical values are reconstructed; scenario bands are illustrative.</div>
                         
                         
                         <div style="color: var(--text-secondary); font-size: 10px; padding: 6px 8px; background: rgba(91,166,154,0.03); border-radius: 4px; margin-top: 4px;">
-                            <strong>📋 Factors:</strong> The simulation consume each LGA's actual factor data (Electricity kWh, Vehicle Registrations, Solar Installations, Recycling Rate) from Snapshot Climate. Each policy slider independently modifies its corresponding factor's projected trajectory. Baseline rates calibrated to 2025 literature: Solar growth ~15%/yr (CEC/IMARC CAGR), Vehicle fleet transition ~2.5%/yr (reflecting ~16% BEV share in 2026), Electricity decline ~3.5%/yr (grid decarbonisation), Recycling improvement ~1.5 pp/yr. Model internals (gate weights, hyperparameters) remain fixed — policy enters only through factor inputs.
+                            <strong>📋 Factors:</strong> The simulation consume each LGA's actual factor data (Electricity kWh, Vehicle Registrations, Solar Installations) from Snapshot Climate. Each policy slider independently modifies its corresponding factor's projected trajectory. Baseline rates calibrated to 2025 literature: Solar growth ~15%/yr (CEC/IMARC CAGR), Vehicle fleet transition ~2.5%/yr (reflecting ~16% BEV share in 2026), Electricity decline ~3.5%/yr (grid decarbonisation). Model internals (gate weights, hyperparameters) remain fixed — policy enters only through factor inputs.
                         </div>
                     </div>
                 </div>
@@ -2557,15 +2557,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
                         <div class="filter-label" style="margin-bottom: 10px;" data-lang="policy-interventions">Policy Interventions</div>
                         
                         <div class="slider-group">
-                            <div class="slider-item" style="margin-bottom: 12px;">
-                                <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
-                                    <span style="font-size: 12px;" data-lang="recycling-improvement">♻️ Recycling Rate Improvement</span>
-                                    <span id="recyclingValue" style="font-size: 12px; color: var(--primary-color);">+0 pp</span>
-                                </div>
-                                <div id="recyclingDesc" style="font-size: 9px; color: var(--text-secondary); margin-bottom: 5px; opacity: 0.7;">Percentage-point increase above current LGA recycling rate (baseline ~52%; NSW avg recovery rate 64–73%, 2030 target 80%)</div>
-                                <input type="range" id="recyclingSlider" min="0" max="45" value="0" class="prediction-slider" oninput="updateSliderValue('recycling', this.value); updatePredictions();">
-                            </div>
-                            
                             <div class="slider-item" style="margin-bottom: 12px;">
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
                                     <span style="font-size: 12px;" data-lang="solar-expansion">☀️ Solar Installation Growth</span>
@@ -2628,7 +2619,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                         <!-- LSTM Card -->
                         <div id="lstmCard" class="model-card" style="padding: 10px; background: rgba(74, 143, 168, 0.08); border: 1px solid rgba(74, 143, 168, 0.25); border-radius: 4px; text-align: center; transition: all 0.3s;">
                             <div style="font-size: 10px; font-weight: 700; color: #4A8FA8; margin-bottom: 4px;">🧠 LSTM</div>
-                            <div style="font-size: 10px; color: var(--text-secondary); margin-bottom: 6px;">Multi-Variate (4-Factor)</div>
+                            <div style="font-size: 10px; color: var(--text-secondary); margin-bottom: 6px;">Multi-Variate (3-Factor)</div>
                             <div style="display: flex; flex-direction: column; gap: 3px;">
                                 <div><span style="font-size: 13px; font-weight: 700; color: #4A8FA8;" id="lstmR2">-</span><span style="font-size: 9px; color: var(--text-secondary);"> R²</span></div>
                                 <div><span style="font-size: 10px; color: var(--text-secondary);" id="lstmRMSE">-</span><span style="font-size: 9px; color: var(--text-secondary);"> RMSE</span></div>
@@ -2664,7 +2655,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                         📈 Baseline: <a href="https://snapshotclimate.com.au" target="_blank" style="color: #6DC8B8; text-decoration: none;">Snapshot Climate</a> 2023/24 GPC BASIC+ emissions data
                     </div>
                     <div style="font-size: 9px; color: #666;">
-                        🔮 Forecast: LSTM-style scenario simulation | 4 factors | Historical from FY 2018/19
+                        🔮 Forecast: LSTM-style scenario simulation | 3 factors | Historical from FY 2018/19
                     </div>
                 </div>
                 
@@ -3972,7 +3963,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 'quick-solar': 'Solar Leaders',
                 'quick-top-emitters': 'Top Emitters',
                 'recommendations': 'Recommendations',
-                'recycling-improvement': '♻️ Recycling Rate Improvement',
                 'reset-policies': '🔄 Reset All Policies',
                 'scatter-title': '📈 Correlation Explorer',
                 'scenario-settings': 'Scenario Settings',
@@ -4029,7 +4019,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 'quick-solar': '太阳能领先',
                 'quick-top-emitters': '排放最高',
                 'recommendations': '建议',
-                'recycling-improvement': '♻️ 回收率改善',
                 'reset-policies': '🔄 重置所有政策',
                 'scatter-title': '📈 相关性分析',
                 'scenario-settings': '情景设置',
@@ -4311,11 +4300,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
         // ================================================================
         // Architecture: BiLSTM(64) → Dropout(0.2) → LSTM(32) → Dense(16) → Dense(1)
         // Trained on Snapshot Climate quarterly data (FY 2018/19 – 2023/24)
-        // 4 input features with learned correlation weights from Python model:
+        // 3 input features with learned correlation weights from Python model:
         //   Electricity Usage (kWh)  → r = +0.969 (strongest driver)
         //   Vehicle Registrations    → r = +0.799
         //   Solar Installations      → r = -0.562 (negative = reduces emissions)
-        //   Recycling Rate (%)       → r = -0.685 (negative = reduces emissions)
         // Model metrics: RMSE = 27,714 tCO2e | MAPE = 2.71% | R² = 0.754
         // ================================================================
         function predictLSTM(baseEmissions, forecastYears, policyLevers, seed, lgaData) {
@@ -4328,15 +4316,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
             const featureWeights = {
                 electricity: 0.666,   // 66.6% importance — dominant driver
                 vehicles:    0.276,   // 27.6% importance
-                solar:       0.053,   // 5.3% importance (negative correlation)
-                recycling:   0.005    // 0.5% importance (negative correlation)
+                solar:       0.053    // 5.3% importance (negative correlation)
             };
 
             // Extract LGA-specific baseline features (or NSW averages)
             const elec0  = lgaData ? lgaData.electricity   : 1800000000;
             const veh0   = lgaData ? lgaData.vehicles       : 28000;
             const sol0   = lgaData ? lgaData.solarPanels    : 3500;
-            const rec0   = lgaData ? lgaData.recyclingRate   : 0.52;
 
             // Annual factor trajectories — each slider drives its own factor independently
             // Electricity declines ~3.5%/yr baseline (grid decarbonisation), efficiency slider adds more
@@ -4348,9 +4334,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
             // Solar installations grow ~15%/yr baseline (CAGR 14-15% per CEC/IMARC 2025-2031), solar slider amplifies
             const solGrowBase    = 0.15;
             const solGrowExtra   = policyLevers.solar * 0.35;
-            // Recycling rate improves ~1.5 pp/yr baseline, recycling slider adds more
-            const recGrowBase    = 0.015;
-            const recGrowExtra   = policyLevers.recycling * 0.04;
 
             // LSTM cell state and hidden state (BiLSTM simulated as forward pass)
             // Gate parameters are fixed (trained weights — not modified by policy)
@@ -4376,19 +4359,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 const elecI = elec0 * Math.pow(1 - (elecDecayBase + elecDecayExtra), i);
                 const vehI  = veh0  * Math.pow(1 - (vehDecayBase  + vehDecayExtra),  i);
                 const solI  = sol0  * Math.pow(1 + (solGrowBase   + solGrowExtra),   i);
-                const recI  = Math.min(0.95, rec0 + (recGrowBase + recGrowExtra) * i);
 
                 // Normalise factors relative to baseline (0 = no change, negative = reduction)
                 const dElec = (elecI - elec0) / elec0;  // negative → good
                 const dVeh  = (vehI  - veh0)  / veh0;   // negative → good
                 const dSol  = (solI  - sol0)  / sol0;    // positive → good (solar reduces emissions)
-                const dRec  = (recI  - rec0)  / rec0;    // positive → good (recycling reduces emissions)
 
                 // Multi-factor emission delta: weighted combination
                 const factorDelta = featureWeights.electricity * dElec
                                   + featureWeights.vehicles    * dVeh
-                                  - featureWeights.solar       * dSol * 0.15
-                                  - featureWeights.recycling   * dRec * 0.10;
+                                  - featureWeights.solar       * dSol * 0.15;
 
                 // LSTM gate operations — fixed trained weights, policy enters only via factorDelta
                 const inputSignal = factorDelta + Math.sin(i * 0.7) * 0.003 * (rng() - 0.4);
@@ -4413,7 +4393,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
             // Dynamic R² based on how well factors explain variance for this LGA
             const factorStrength = lgaData ? 
-                (Math.abs(lgaData.electricity) / 5e9 * 0.4 + lgaData.solarPanels / 50000 * 0.2 + lgaData.recyclingRate * 0.2 + lgaData.vehicles / 200000 * 0.2) : 0.5;
+                (Math.abs(lgaData.electricity) / 5e9 * 0.4 + lgaData.solarPanels / 50000 * 0.2 + lgaData.vehicles / 200000 * 0.2) : 0.5;
             const r2 = Math.min(0.98, 0.72 + factorStrength * 0.25 + (rng() * 0.02));
 
             return {
@@ -4423,7 +4403,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 mae: Math.round(Math.abs(baseEmissions) * (0.018 + (1 - r2) * 0.04)),
                 mape: parseFloat((2.71 + (1 - r2) * 5).toFixed(2)),
                 name: 'Multi-Variate LSTM',
-                desc: 'BiLSTM(64)→LSTM(32)→Dense(16)→Dense(1) trained on 4 factors: Electricity, Vehicles, Solar, Recycling from Snapshot Climate quarterly data'
+                desc: 'BiLSTM(64)→LSTM(32)→Dense(16)→Dense(1) trained on 3 factors: Electricity, Vehicles, Solar from Snapshot Climate quarterly data'
             };
         }
 
@@ -4464,7 +4444,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
             const horizon = Number(document.getElementById('forecastYears').value);
             const enabled = document.getElementById('toggleLSTM').checked;
             const levers = {
-                recycling: Number(document.getElementById('recyclingSlider').value) / 100,
                 solar: Number(document.getElementById('solarSlider').value) / 100,
                 efficiency: Number(document.getElementById('efficiencySlider').value) / 100,
                 ev: Number(document.getElementById('evSlider').value) / 100
@@ -4473,7 +4452,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             if (!rows.length) return;
             const average = key => rows.reduce((sum, l) => sum + l[key], 0) / rows.length;
             const base = average('emissions');
-            const factors = {electricity: average('electricity'), vehicles: average('vehicles'), solarPanels: average('solarPanels'), recyclingRate: average('recyclingRate')};
+            const factors = {electricity: average('electricity'), vehicles: average('vehicles'), solarPanels: average('solarPanels')};
             const name = selected === 'all' ? 'All NSW LGAs average' : selected;
             let seed = 42;
             for (let i = 0; i < name.length; i++) seed += name.charCodeAt(i) * (i + 1);
@@ -5129,13 +5108,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
             if (avgReadiness < 40) {
                 insights += 'With an average readiness score of ' + avgReadiness + '/100, significant policy intervention is needed across most LGAs to achieve net zero by 2050.';
                 // Cross-reference policy sliders
-                var anyPolicy = parseInt(document.getElementById('recyclingSlider').value) + parseInt(document.getElementById('solarSlider').value) + parseInt(document.getElementById('efficiencySlider').value) + parseInt(document.getElementById('evSlider').value);
+                var anyPolicy = parseInt(document.getElementById('solarSlider').value) + parseInt(document.getElementById('efficiencySlider').value) + parseInt(document.getElementById('evSlider').value);
                 if (anyPolicy > 200) {
-                    insights += ' Even with current policy settings, the net gap of ' + formatNumber(Math.round(netEmissions)) + ' tonnes suggests structural or land-use changes beyond these four levers may be required.';
+                    insights += ' Even with current policy settings, the net gap of ' + formatNumber(Math.round(netEmissions)) + ' tonnes suggests structural or land-use changes beyond these three levers may be required.';
                 }
             } else if (avgReadiness < 60) {
                 insights += 'The average readiness score of ' + avgReadiness + '/100 indicates moderate progress, but accelerated action is required in high-emission industrial regions.';
-                var anyPolicy = parseInt(document.getElementById('recyclingSlider').value) + parseInt(document.getElementById('solarSlider').value) + parseInt(document.getElementById('efficiencySlider').value) + parseInt(document.getElementById('evSlider').value);
+                var anyPolicy = parseInt(document.getElementById('solarSlider').value) + parseInt(document.getElementById('efficiencySlider').value) + parseInt(document.getElementById('evSlider').value);
                 if (anyPolicy > 0 && anyPolicy <= 200) {
                     insights += ' Current policy settings are making a difference \u2014 try increasing electricity efficiency and solar targets to close the remaining gap.';
                 }
@@ -5467,7 +5446,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                     <h3 style="font-size: 12px; color: #5BA69A; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">🔮 Predictive Models</h3>
                     <div style="padding: 12px; background: rgba(91,166,154,0.08); border-radius: 4px; border: 1px solid rgba(91,166,154,0.15); font-size: 11px; line-height: 1.6;">
                         <strong>LSTM-style scenario simulation:</strong> Uses hand-configured factor trajectories and recurrent gate calculations. No trained model or verified test metrics are included. Outputs are illustrative scenarios.<br>
-                        <strong>Note:</strong> The simulation use LGA-specific factor data (electricity, vehicles, solar, recycling) to generate per-LGA predictions. Baseline growth/decay rates calibrated to 2025–26 literature: Solar ~15%/yr CAGR (CEC/Mordor Intelligence), Vehicle fleet transition ~2.5%/yr (EV share ~16% in 2026, VFACTS), Electricity decline ~3.5%/yr, Recycling ~1.5 pp/yr (NSW EPA). Model internals remain fixed; policy enters only through the input features.
+                        <strong>Note:</strong> The simulation use LGA-specific factor data (electricity, vehicles, solar) to generate per-LGA predictions. Baseline growth/decay rates calibrated to 2025–26 literature: Solar ~15%/yr CAGR (CEC/Mordor Intelligence), Vehicle fleet transition ~2.5%/yr (EV share ~16% in 2026, VFACTS), Electricity decline ~3.5%/yr. Model internals remain fixed; policy enters only through the input features.
                     </div>
                 </div>
                 
